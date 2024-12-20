@@ -1,0 +1,201 @@
+[gd_scene load_steps=27 format=3 uid="uid://ch0ya6hnn7dx5"]
+
+[ext_resource type="Shader" path="res://mandelbulb.gdshader" id="1_fkq45"]
+[ext_resource type="Shader" path="res://menger_Sponge.gdshader" id="2_1gaht"]
+[ext_resource type="Shader" path="res://julia_set.gdshader" id="3_py5fw"]
+[ext_resource type="Shader" path="res://mendel_brot.gdshader" id="4_5vymx"]
+[ext_resource type="Shader" path="res://PheonixSet.gdshader" id="4_y2fcu"]
+[ext_resource type="Shader" path="res://burning_ship.gdshader" id="5_erkct"]
+[ext_resource type="Shader" path="res://newton_fractal.gdshader" id="6_c3xjp"]
+[ext_resource type="Shader" path="res://sierpinski.gdshader" id="7_ke13w"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ugc08"]
+render_priority = 0
+shader = ExtResource("1_fkq45")
+shader_parameter/time_scale = 0.5
+shader_parameter/iteration_count = 5.0
+shader_parameter/fractal_scale = 1.0
+shader_parameter/displacement_strength = 0.5
+shader_parameter/color1 = Color(1, 0.1, 0.1, 1)
+shader_parameter/color2 = Color(0.1, 1, 0.1, 1)
+shader_parameter/color3 = Color(0.1, 0.1, 1, 1)
+shader_parameter/color4 = Color(1, 1, 0.1, 1)
+shader_parameter/emission_strength = 1.0
+shader_parameter/noise_scale = 5.0
+shader_parameter/noise_strength = 0.5
+
+[sub_resource type="BoxMesh" id="BoxMesh_grocj"]
+material = SubResource("ShaderMaterial_ugc08")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lasyr"]
+render_priority = 0
+shader = ExtResource("1_fkq45")
+shader_parameter/time_scale = 0.5
+shader_parameter/iteration_count = 5.0
+shader_parameter/fractal_scale = 1.0
+shader_parameter/displacement_strength = 0.1
+shader_parameter/color1 = Color(1, 0.1, 0.1, 1)
+shader_parameter/color2 = Color(0.1, 1, 0.1, 1)
+shader_parameter/color3 = Color(0.1, 0.1, 1, 1)
+shader_parameter/color4 = Color(1, 1, 0.1, 1)
+shader_parameter/emission_strength = 0.05
+shader_parameter/noise_scale = 5.0
+shader_parameter/noise_strength = 0.5
+
+[sub_resource type="SphereMesh" id="SphereMesh_wf1sq"]
+material = SubResource("ShaderMaterial_lasyr")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lbscp"]
+render_priority = 0
+shader = ExtResource("2_1gaht")
+shader_parameter/time_scale = 0.5
+shader_parameter/iteration_count = 5.0
+shader_parameter/fractal_scale = 1.0
+shader_parameter/displacement_strength = 0.5
+shader_parameter/color1 = Color(0.1, 0, 0.3, 1)
+shader_parameter/color2 = Color(0.3, 0, 0.8, 1)
+shader_parameter/color3 = Color(0, 0.5, 1, 1)
+shader_parameter/color4 = Color(0, 1, 1, 1)
+shader_parameter/emission_strength = 1.0
+shader_parameter/noise_scale = 5.0
+shader_parameter/noise_strength = 0.5
+
+[sub_resource type="SphereMesh" id="SphereMesh_b64sk"]
+material = SubResource("ShaderMaterial_lbscp")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_330h2"]
+render_priority = 0
+shader = ExtResource("3_py5fw")
+shader_parameter/time_scale = 0.5
+shader_parameter/iteration_count = 5.0
+shader_parameter/fractal_scale = 1.0
+shader_parameter/displacement_strength = 0.5
+shader_parameter/color1 = Color(0, 0.1, 0.3, 1)
+shader_parameter/color2 = Color(0.2, 0.5, 0.8, 1)
+shader_parameter/color3 = Color(0.8, 0.2, 0.8, 1)
+shader_parameter/color4 = Color(1, 0.4, 0.4, 1)
+shader_parameter/emission_strength = 1.0
+shader_parameter/noise_scale = 5.0
+shader_parameter/noise_strength = 0.5
+
+[sub_resource type="SphereMesh" id="SphereMesh_ji342"]
+material = SubResource("ShaderMaterial_330h2")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_m0i16"]
+render_priority = 0
+shader = ExtResource("4_5vymx")
+
+[sub_resource type="SphereMesh" id="SphereMesh_4urwp"]
+material = SubResource("ShaderMaterial_m0i16")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_i853m"]
+render_priority = 0
+shader = ExtResource("4_y2fcu")
+shader_parameter/time_scale = 0.5
+shader_parameter/iteration_count = 5.0
+shader_parameter/fractal_scale = 1.0
+shader_parameter/displacement_strength = 0.5
+shader_parameter/phoenix_p = 0.5
+shader_parameter/phoenix_q = -0.5
+shader_parameter/color1 = Color(0.7, 0, 0, 1)
+shader_parameter/color2 = Color(1, 0.4, 0, 1)
+shader_parameter/color3 = Color(1, 0.8, 0, 1)
+shader_parameter/color4 = Color(1, 1, 0.6, 1)
+shader_parameter/emission_strength = 1.0
+shader_parameter/noise_scale = 5.0
+shader_parameter/noise_strength = 0.5
+
+[sub_resource type="SphereMesh" id="SphereMesh_q5ut4"]
+material = SubResource("ShaderMaterial_i853m")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5k1cc"]
+render_priority = 0
+shader = ExtResource("5_erkct")
+shader_parameter/time_scale = 0.5
+shader_parameter/iteration_count = 5.0
+shader_parameter/fractal_scale = 1.0
+shader_parameter/displacement_strength = 0.5
+shader_parameter/color1 = Color(0, 0, 0.2, 1)
+shader_parameter/color2 = Color(0, 0.3, 0.6, 1)
+shader_parameter/color3 = Color(0, 0.6, 0.8, 1)
+shader_parameter/color4 = Color(0.5, 0.8, 1, 1)
+shader_parameter/emission_strength = 1.0
+shader_parameter/noise_scale = 5.0
+shader_parameter/noise_strength = 0.5
+
+[sub_resource type="SphereMesh" id="SphereMesh_dkx1e"]
+material = SubResource("ShaderMaterial_5k1cc")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bp3xg"]
+render_priority = 0
+shader = ExtResource("6_c3xjp")
+shader_parameter/time_scale = 0.5
+shader_parameter/iteration_count = 5.0
+shader_parameter/fractal_scale = 1.0
+shader_parameter/displacement_strength = 0.5
+shader_parameter/color1 = Color(0.5, 0, 0.5, 1)
+shader_parameter/color2 = Color(0, 0.5, 0.5, 1)
+shader_parameter/color3 = Color(0.5, 0.5, 0, 1)
+shader_parameter/color4 = Color(0.8, 0.2, 0.2, 1)
+shader_parameter/emission_strength = 1.0
+shader_parameter/noise_scale = 5.0
+shader_parameter/noise_strength = 0.5
+
+[sub_resource type="SphereMesh" id="SphereMesh_8nnkv"]
+material = SubResource("ShaderMaterial_bp3xg")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gtw4f"]
+render_priority = 0
+shader = ExtResource("7_ke13w")
+shader_parameter/max_steps = 100
+shader_parameter/max_distance = 100.0
+shader_parameter/surface_distance = 0.01
+shader_parameter/iterations = 4
+shader_parameter/scale_factor = 0.5
+shader_parameter/rotation_speed = 0.5
+shader_parameter/base_color = Color(0.2, 0.2, 0.8, 1)
+shader_parameter/glow_color = Color(0.4, 0.6, 1, 1)
+
+[sub_resource type="PrismMesh" id="PrismMesh_3m1jg"]
+material = SubResource("ShaderMaterial_gtw4f")
+subdivide_width = 32
+subdivide_height = 32
+subdivide_depth = 32
+
+[node name="FractalExperiments" type="Node3D"]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+visible = false
+mesh = SubResource("BoxMesh_grocj")
+
+[node name="MandelBulb" type="MeshInstance3D" parent="."]
+mesh = SubResource("SphereMesh_wf1sq")
+
+[node name="MengerSponge" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.25329, 0, 0)
+mesh = SubResource("SphereMesh_b64sk")
+
+[node name="JuliaSet" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
+mesh = SubResource("SphereMesh_ji342")
+
+[node name="MendelBrot" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.16669, 0, 0)
+mesh = SubResource("SphereMesh_4urwp")
+
+[node name="PhoenixSet" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5078, 0, 0)
+mesh = SubResource("SphereMesh_q5ut4")
+
+[node name="BurningShip" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.49789, 0, 0)
+mesh = SubResource("SphereMesh_dkx1e")
+
+[node name="NewtonFractal" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0, 0)
+mesh = SubResource("SphereMesh_8nnkv")
+
+[node name="Sierpinski" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8804, 0, 0)
+visible = false
+mesh = SubResource("PrismMesh_3m1jg")

@@ -1,0 +1,59 @@
+[gd_scene load_steps=10 format=3 uid="uid://bxel6pgcq40de"]
+
+[ext_resource type="Shader" path="res://dream_like.gdshader" id="1_f24mi"]
+[ext_resource type="Shader" path="res://object_morph.gdshader" id="2_bxwyc"]
+[ext_resource type="Shader" path="res://non_euclidean.gdshader" id="3_e8sey"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_006hv"]
+render_priority = 0
+shader = ExtResource("1_f24mi")
+shader_parameter/time_scale = 0.5
+shader_parameter/flow_strength = 0.5
+shader_parameter/wave_scale = 1.0
+shader_parameter/aberration_strength = 0.009
+shader_parameter/base_color = Color(0.2, 0.4, 0.8, 1)
+shader_parameter/flow_color = Color(0.4, 0.2, 0.8, 1)
+shader_parameter/emission_strength = 1.0
+shader_parameter/transparency = 0.2
+
+[sub_resource type="SphereMesh" id="SphereMesh_eupcm"]
+material = SubResource("ShaderMaterial_006hv")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2mxh1"]
+render_priority = 0
+shader = ExtResource("2_bxwyc")
+shader_parameter/morph_speed = 0.5
+shader_parameter/morph_intensity = 1.0
+shader_parameter/shape1_color = Color(0.3, 0.5, 0.9, 1)
+shader_parameter/shape2_color = Color(0.9, 0.3, 0.5, 1)
+shader_parameter/emission_strength = 1.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_xjv1p"]
+material = SubResource("ShaderMaterial_2mxh1")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4lp7m"]
+render_priority = 0
+shader = ExtResource("3_e8sey")
+shader_parameter/distortion_strength = 1.0
+shader_parameter/warp_speed = 0.5
+shader_parameter/space_curvature = 1.0
+shader_parameter/hyperbolic_scale = 1.0
+shader_parameter/color1 = Color(0.1, 0.2, 0.8, 1)
+shader_parameter/color2 = Color(0.8, 0.1, 0.5, 1)
+shader_parameter/emission_strength = 1.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_ffmgk"]
+material = SubResource("ShaderMaterial_4lp7m")
+
+[node name="dreamlike_shader" type="Node3D"]
+
+[node name="dream_like_1" type="MeshInstance3D" parent="."]
+mesh = SubResource("SphereMesh_eupcm")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 0)
+mesh = SubResource("BoxMesh_xjv1p")
+
+[node name="non_euclidean" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.00768, 0, 0)
+mesh = SubResource("SphereMesh_ffmgk")
